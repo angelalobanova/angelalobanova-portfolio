@@ -1,0 +1,11 @@
+# Angela Lobanova — портфолио
+# Индексация открыта полностью: это публичное портфолио, и каждая страница
+# проекта должна попадать в поиск.
+
+User-agent: *
+Allow: /
+
+# /about существует только как редирект на /resume — своей страницы у него нет.
+Disallow: /about
+
+Sitemap: https://angelalobanova.ai/sitemap.xml

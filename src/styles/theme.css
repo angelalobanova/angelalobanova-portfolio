@@ -1,0 +1,153 @@
+/**
+ * Design tokens — single source of truth for the whole site.
+ *
+ * Everything declared inside `@theme` becomes both a real CSS custom property
+ * and a Tailwind utility (e.g. `--color-ink-900` -> `bg-ink-900`, `text-ink-900`).
+ * Add a token here rather than hard-coding a value in a component.
+ *
+ * The TypeScript mirror in `theme.ts` exposes the same values to JS-driven
+ * animation (GSAP / Framer Motion), which cannot read Tailwind utilities.
+ */
+
+@theme {
+  /* ---------------------------------------------------------------------
+   * Colour — a restrained near-monochrome base with one signal accent.
+   * ------------------------------------------------------------------ */
+
+  /* Surfaces, darkest to lightest. `ink-950` is the page background.
+   *
+   * `ink-950` is **pure black**, not a tinted near-black: the intro film and
+   * project media sit directly on it, and any lift here would show as a halo
+   * around full-bleed video. Do not tint it. */
+  --color-ink-950: #000000;
+  --color-ink-900: oklch(0.19 0.008 265);
+  --color-ink-800: oklch(0.24 0.009 265);
+  --color-ink-700: oklch(0.32 0.01 265);
+  --color-ink-600: oklch(0.44 0.011 265);
+  --color-ink-500: oklch(0.56 0.012 265);
+
+  /* Foreground text, lightest to dimmest. `bone-50` is primary copy. */
+  --color-bone-50: oklch(0.97 0.004 90);
+  --color-bone-100: oklch(0.93 0.005 90);
+  --color-bone-200: oklch(0.86 0.006 90);
+  --color-bone-300: oklch(0.74 0.007 90);
+
+  /* Single accent, reserved for interaction and emphasis. */
+  --color-accent-300: oklch(0.86 0.13 88);
+  --color-accent-400: oklch(0.8 0.16 82);
+  --color-accent-500: oklch(0.72 0.18 76);
+  --color-accent-600: oklch(0.62 0.17 72);
+
+  /* Semantic aliases — prefer these in components over raw scale steps. */
+  --color-surface: var(--color-ink-950);
+  --color-surface-raised: var(--color-ink-900);
+  --color-surface-overlay: var(--color-ink-800);
+  --color-content: var(--color-bone-50);
+  /* Headings, pure white. `--color-content` is a warm bone; on the showcase
+   * panel a title needs to be unambiguously white against it. */
+  --color-content-strong: #ffffff;
+  /* Body copy on black. #F2F2F2 — bright enough to read comfortably at 300
+   * weight, held just off pure white so it still sits behind the headings. */
+  --color-content-body: oklch(0.9551 0 0);
+  --color-content-muted: var(--color-bone-300);
+  --color-content-subtle: var(--color-ink-500);
+  --color-border-subtle: oklch(1 0 0 / 8%);
+  --color-border-strong: oklch(1 0 0 / 16%);
+
+  /* ---------------------------------------------------------------------
+   * Typography — self-hosted faces drop into `src/assets/fonts` and are
+   * registered via `@font-face` in `base.css`; the stacks below degrade
+   * gracefully until then.
+   * ------------------------------------------------------------------ */
+  --font-display: 'Editorial', 'Times New Roman', ui-serif, Georgia, serif;
+  --font-sans:
+    'Neue Haas', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  /* Fluid type scale. Each step is clamp(min, preferred, max) so headings
+   * breathe on large viewports without a single media query. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.375rem, 0.7vw + 1.2rem, 1.75rem);
+  --text-xl--line-height: 1.4;
+  --text-2xl: clamp(1.75rem, 1.4vw + 1.4rem, 2.5rem);
+  --text-2xl--line-height: 1.25;
+  --text-3xl: clamp(2.25rem, 2.6vw + 1.6rem, 3.5rem);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: clamp(3rem, 4.6vw + 1.8rem, 5.5rem);
+  --text-4xl--line-height: 1.05;
+  --text-5xl: clamp(3.75rem, 7.5vw + 1.5rem, 8rem);
+  --text-5xl--line-height: 0.98;
+  --text-6xl: clamp(4.5rem, 12vw + 1rem, 12rem);
+  --text-6xl--line-height: 0.92;
+
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+  --tracking-widest: 0.16em;
+
+  /* ---------------------------------------------------------------------
+   * Space & layout — 4px base unit; `--spacing-*` multiples come free.
+   * ------------------------------------------------------------------ */
+  --spacing: 0.25rem;
+
+  /* Vertical rhythm between major page sections. */
+  --spacing-section-sm: clamp(4rem, 8vh, 6rem);
+  --spacing-section: clamp(6rem, 14vh, 10rem);
+  --spacing-section-lg: clamp(9rem, 22vh, 16rem);
+
+  /* Horizontal page gutter, used by the `.layout-container` utility. */
+  --spacing-gutter: clamp(1.25rem, 5vw, 6rem);
+
+  --container-content: 46rem;
+  --container-wide: 90rem;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------------
+   * Motion — shared vocabulary for CSS, GSAP and Framer Motion so
+   * transitions feel like one system rather than three.
+   * ------------------------------------------------------------------ */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Matches GSAP's `power2.out` (its power2 is a cubic curve), so a CSS
+   * transition and a GSAP tween on the same element read identically. */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-instant: 120ms;
+  --duration-fast: 240ms;
+  --duration-base: 420ms;
+  --duration-slow: 720ms;
+  --duration-cinematic: 1200ms;
+
+  /* ---------------------------------------------------------------------
+   * Elevation & z-index — named layers prevent arbitrary z-index drift.
+   * ------------------------------------------------------------------ */
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 20%), 0 8px 24px oklch(0 0 0 / 24%);
+  --shadow-lifted: 0 2px 4px oklch(0 0 0 / 24%), 0 24px 60px oklch(0 0 0 / 36%);
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-navigation: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-cursor: 500;
+}

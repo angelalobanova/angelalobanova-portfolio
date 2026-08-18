@@ -1,0 +1,12 @@
+/**
+ * Global stylesheet entry — imported once, from `src/main.tsx`.
+ *
+ * Order matters: Tailwind first, then tokens (so `@theme` extends Tailwind's
+ * defaults), then base element styles, then shared utilities.
+ */
+
+@import 'tailwindcss';
+
+@import './theme.css';
+@import './base.css';
+@import './utilities.css';

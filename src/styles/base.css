@@ -1,0 +1,128 @@
+/**
+ * Base layer — element-level defaults only.
+ *
+ * Anything visual that belongs to a specific component lives with that
+ * component. Keep this file about the document itself.
+ *
+ * Self-hosted fonts: drop the files into `src/assets/fonts/` and declare them
+ * here with `@font-face` (use `font-display: swap` and matching
+ * `--font-display` / `--font-sans` family names from `theme.css`).
+ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border-subtle);
+  }
+
+  html {
+    /* Lenis drives scrolling in JS; native smooth scroll would fight it. */
+    scroll-behavior: auto;
+    /* Stops the rubber-band at both ends of the document.
+     *
+     * It was on `body` alone, which is not enough: the viewport takes its
+     * overscroll behaviour from the root element, so the page still bounced
+     * past the last pixel. On the résumé that bounce drags the pinned stage
+     * with it — the film appears to keep travelling up after the scene has
+     * finished, and snaps back. Declared here, the scroll simply stops. */
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-content);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    /* Paired `--text-*--line-height` tokens only ship with the matching
+     * `text-*` utility, so set it explicitly here or preflight's 1.5 wins. */
+    line-height: var(--text-base--line-height);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, on-brand focus ring — never remove without a replacement. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-400);
+    color: var(--color-ink-950);
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Respect the OS-level reduced-motion preference globally. Scene-level code
+   * should additionally branch on the `usePrefersReducedMotion` hook. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Route cross-fade
+ * ---------------------------------------------------------------------------
+ * Projects → a project, and back, are opted into the browser's view transition
+ * (see the `viewTransition` props on the gallery card and the ✕). The default
+ * cross-fade is a little quick for this material, so it is slowed to the site's
+ * own vocabulary — a long decelerating curve, "expensive, never playful".
+ *
+ * Neutralised under `prefers-reduced-motion` along with everything else in this
+ * file: the navigation still happens, it simply arrives.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* The navigation is captured as its own element during a route cross-fade, so
+ * it animates from its old box to its new one instead of dissolving with the
+ * page. Its box is identical on every route, so in practice it holds still
+ * while everything behind it changes. */
+[data-site-nav] {
+  view-transition-name: site-nav;
+}

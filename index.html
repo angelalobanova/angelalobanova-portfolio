@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      The site icon: Angela's own mark, white on the site's black.
+
+      SVG is the primary because it is one file for every size a browser asks
+      for. The 512px PNG beside it is the fallback for anything that will not
+      take an SVG icon — some feed readers, older Android, and the "add to home
+      screen" path on browsers with no manifest to read. The Apple touch icon is
+      separate because iOS ignores SVG icons entirely and would otherwise put a
+      screenshot of the page on the home screen.
+    -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!--
+      The static fallback, and the only metadata a crawler that does not run
+      JavaScript will ever see. `usePageMeta` overwrites all of it per route
+      once React is up — see the note in that hook about which crawlers do and
+      do not get that far.
+
+      The copy is Russian because the site is: an English description on a page
+      of Russian project write-ups described neither the work nor the audience.
+    -->
+    <title>Angela Lobanova — AI Designer</title>
+    <meta
+      name="description"
+      content="Портфолио Анжелы Лобановой — арт-директора и AI-дизайнера. Брендинг, упаковка, AI-контент, видео и анимация, 3D для брендов, продуктов и медиа."
+    />
+    <meta name="theme-color" content="#0b0d12" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Angela Lobanova" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Angela Lobanova — AI Designer" />
+    <meta
+      property="og:description"
+      content="Портфолио Анжелы Лобановой — арт-директора и AI-дизайнера. Брендинг, упаковка, AI-контент, видео и анимация, 3D для брендов, продуктов и медиа."
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-cover.jpg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

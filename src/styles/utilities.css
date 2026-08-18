@@ -1,0 +1,130 @@
+/**
+ * Shared custom utilities.
+ *
+ * Only add a utility here when the same combination of declarations is needed
+ * in three or more places, or when Tailwind cannot express it. Registering via
+ * `@utility` (not a plain class) keeps variants like `md:` and `hover:` working.
+ */
+
+/* Standard page gutter + max width. Used by the layout and every section. */
+@utility layout-container {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Narrower measure for long-form reading (About page, case-study prose). */
+@utility layout-prose {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Accessible label that is announced by screen readers but not painted. */
+@utility sr-only-focusable {
+  &:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/**
+ * Entrance fade for the intro overlay.
+ *
+ * Only the keyframes live here — the duration and easing are applied inline
+ * from `data/intro.ts`, so timings stay in one place. A CSS animation is used
+ * rather than a JS-driven transition because it begins at first paint and does
+ * not depend on `requestAnimationFrame`, which a background tab may never run.
+ */
+/* The logo's own settle while the gate holds. Opacity and scale only. */
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The Projects grid's hover state.
+ *
+ * One rule for the whole sheet rather than an effect per card: `:has()` asks
+ * the grid whether any of its cards is hovered, and if one is, every card that
+ * is *not* drops back. The hovered card is untouched — it keeps its own lift
+ * and glow — so the eye is pulled to it by everything else receding rather than
+ * by it shouting.
+ *
+ * `opacity` only, so the whole sheet stays on the compositor. 350 ms on the
+ * site's own decelerating curve, which is slow enough to read as a dimming
+ * rather than a flicker when the cursor crosses the grid.
+ *
+ * Neutralised under `prefers-reduced-motion` by the global rule in `base.css`,
+ * which removes the transition but leaves the state.
+ */
+@utility project-grid {
+  & > li {
+    transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:has(> li:hover) > li:not(:hover) {
+    opacity: 0.35;
+  }
+}
+
+/* Promote an element to its own compositor layer ahead of a transform/opacity
+ * animation. Pair with GSAP's `will-change` cleanup — do not leave it on. */
+@utility gpu {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+ * MARQUEE
+ * ---------------------------------------------------------------------------
+ * A seamless right-to-left run. The track holds the list **twice** and travels
+ * exactly -50%: at the end of the cycle the second copy sits precisely where
+ * the first began, so the loop restarts on an identical frame and there is no
+ * jump to see.
+ *
+ * `transform` only, and linear on purpose — a marquee that eases is a marquee
+ * that visibly stops. Stilled under `prefers-reduced-motion`.
+ */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

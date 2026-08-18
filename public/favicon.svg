@@ -1,0 +1,46 @@
+<!--
+  Angela Lobanova — site icon.
+
+  The mark is lifted verbatim from `src/assets/images/logo.svg`: the two
+  monogram paths, in their original coordinates, unedited. Nothing is redrawn.
+
+  Two things are done to it, and only these:
+
+  1. The small © that sits at the top right of the full lockup is not included.
+     At 16px it is under one pixel and reads as a grey speck beside the mark.
+     The logo file itself and the mark in the site header still carry it — this
+     is the icon's crop, not a change to the logo.
+
+  2. `viewBox` is the mark's own bounding box (x 106–479, y 77–332) expanded to
+     a square around its centre, so the monogram is optically centred with even
+     air on the left and right. A square canvas cannot hold a 1.4:1 mark without
+     either padding it or cutting it, and cutting it is not an option.
+
+  The ground is a **circle** filling the square edge to edge — the diameter is
+  the viewBox side, so the icon is round with no square showing at the corners.
+
+  The canvas is sized from the corner, not the edge. A circle clears a wide mark
+  at its *diagonal*, and the monogram's corners sit 226 units from the centre;
+  at radius 275 that leaves 49 units of clearance all the way round, so the mark
+  never crowds the curve. Sizing to the horizontal edge instead would have put
+  the corners almost on it.
+
+  Black ground rather than transparent: the site is true black, the mark is
+  white, and a transparent icon would disappear against a light browser theme.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="17.5 -70.5 550 550"
+  width="550"
+  height="550"
+>
+  <circle cx="292.5" cy="204.5" r="275" fill="#000" />
+  <path
+    fill="#fff"
+    d="M279.1,77.3c3.2-.39,6.4-.02,9.47.83,61.35,33.58,121.8,68.9,182.85,103.09,3.96,2.76,6.94,6.35,7.93,11.07l.03,29.12c-.25.79-2.54,1.86-3.43,2.39-21.25,12.52-43.7,23.22-64.92,35.82-7.19,3.28-14.54,2.8-21.65-.4l-120.27-68.67c-5.22-2.49-11.17-.82-10.11,5.69.72,4.41,11.88,9,15.79,11.61,11.14,7.44,20.7,18.82,21.72,32.35.47,6.29.87,28-.65,33.19-1.08,3.69-3.82,7.32-7.25,9.28-17.93,8.67-35.28,20.86-53.24,29.19-5.97,2.77-11.06,2.91-13.82-3.76-1.22-61.58-.15-123.43-.54-185.11,1.43-12.68,8.41-19.97,19.13-26.3,8.96-5.3,20.86-12.02,30.21-16.42,2.49-1.17,6.03-2.61,8.76-2.94Z"
+  />
+  <path
+    fill="#fff"
+    d="M116.35,77.3c-5.51-.73-9.9,2.92-10.24,8.22.1,51-.28,102.09.45,153.03.14,9.87-1.38,23.62,1.45,32.79,7.72,24.99,38.37,31.97,58.4,45.37,11.32,5,19.57,2.53,28.44-5.09,2.39-2.05,5.79-5.02,6.36-8.11.34-27.15.43-54.32-.45-81.42-.33-.51-.84-.82-1.33-1.16-4.47-3.07-11.05-5.43-15.7-8.45-2.02-1.31-3.36-2.89-3.8-5.29.48-29.26-.78-58.79-.02-87.86.12-4.74-.67-8.08-4.95-10.72-17.62-10.88-38-19.5-55.75-30.42-.88-.4-1.91-.76-2.87-.89Z"
+  />
+</svg>
